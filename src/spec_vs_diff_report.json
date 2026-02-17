@@ -1,0 +1,95 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-17T11:28:07.555Z",
+  "summary": "Diff adds a new Motoko backend actor with basic item/sale/adjustment storage and a React frontend with inventory pages, transaction forms, and client-side monthly/yearly reports plus print CSS. Several backend requirements (stable persistence, stock-floor enforcement, and reporting APIs) are not implemented, and the printable header is missing the requested shop owner field.",
+  "missing_requirements": [
+    {
+      "id": "REQ-1",
+      "requirement": "Persist items and sales records across canister upgrades using stable storage.",
+      "reason": "Backend uses in-memory `shops` map with no `stable` vars and no `preupgrade`/`postupgrade` logic shown.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "requirement": "Recording a sale prevents stock from going below zero and returns a clear error if it would.",
+      "reason": "Backend `recordSale` always subtracts quantity from stock without any guard or error handling.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "requirement": "Expose backend reporting API methods to fetch monthly and yearly summaries (per-item totals sold and ending stock).",
+      "reason": "Backend exposes only `getItems`, `getSales`, and `getAdjustments`; reporting is computed client-side and no month/year summary endpoints exist.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/features/reports/lib/reporting.ts"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "Forms to record sales and stock adjustments include a date field (date, item, quantity; date, item, quantity, reason).",
+      "reason": "Frontend transaction pages show item/quantity/price and item/quantityChange/reason, but the diff snippets do not show any date input; backend timestamps are always `Time.now()`.",
+      "evidence": [
+        "frontend/src/features/transactions/pages/RecordSalePage.tsx",
+        "frontend/src/features/transactions/pages/RecordAdjustmentPage.tsx",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "requirement": "Printed output includes report header with shop owner, period, and generated date.",
+      "reason": "Print header component includes title/period/generated date, but no shop owner field is present in the header content.",
+      "evidence": [
+        "frontend/src/features/reports/components/ReportPrintHeader.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Sale records include a `price` field and Record Sale UI collects price.",
+      "reason": "BuildRequest requirements for sales records specify date, item, and quantity sold; price is not requested.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/features/transactions/pages/RecordSalePage.tsx",
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    },
+    {
+      "description": "Caffeine.ai attribution footer with UTM tracking link.",
+      "reason": "Not requested in any requirement; adds external link/branding in the UI.",
+      "evidence": [
+        "frontend/src/components/layout/AppShell.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.74,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/layout/AppShell.tsx",
+    "frontend/src/features/inventory/pages/ItemDetailPage.tsx",
+    "frontend/src/features/inventory/pages/ItemsPage.tsx",
+    "frontend/src/features/reports/components/ReportPrintHeader.tsx",
+    "frontend/src/features/reports/components/ReportTable.tsx",
+    "frontend/src/features/reports/lib/reporting.ts",
+    "frontend/src/features/reports/pages/ReportsPage.tsx",
+    "frontend/src/features/transactions/pages/RecordAdjustmentPage.tsx",
+    "frontend/src/features/transactions/pages/RecordSalePage.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/lib/time.ts",
+    "frontend/src/main.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

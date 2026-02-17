@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Website for shop owners (small to large) to track inventory and sales: items sold and stock available, with monthly/yearly totals and printable reports.",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-build-a-react-ui-that-allows-shop-owners-to-add-items-view-an-item-list-with-current-stock-and-see-per-item-details-provide-simple-forms-to-record-sales-date-item-quantity-and-stock-adjustments-restocks-date-item-quantity-reason",
+      "title": "Build a React UI that allows shop owners to: add items, view an item list with current stock, and see per-item details. Provide simple forms to record sales (date, item, quantity) and stock adjustments/restocks (date, item, quantity, reason).",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-reporting-pages-that-show-monthly-and-yearly-views-totals-sold-per-item-for-the-selected-month-year-and-remaining-stock-ending-stock-for-each-item-include-filters-for-year-and-month-and-show-overall-totals-across-all-items-for-the-selected-period",
+      "title": "Add reporting pages that show monthly and yearly views: totals sold per item for the selected month/year and remaining stock (ending stock) for each item. Include filters for year and month, and show overall totals across all items for the selected period.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-provide-a-printable-report-format-for-monthly-and-yearly-reports-including-a-dedicated-print-layout-print-css-and-a-print-action-that-prints-only-the-report-content-with-clean-table-formatting-and-a-header-shop-owner-period-generated-date",
+      "title": "Provide a printable report format for monthly and yearly reports, including a dedicated print layout (print CSS) and a “Print” action that prints only the report content with clean table formatting and a header (shop owner, period, generated date).",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-consistent-visual-theme-across-the-app-suitable-for-small-to-large-shop-owners-clean-high-contrast-paper-friendly-design-with-neutral-colors-e-g-slate-gray-strong-typography-for-tables-and-clear-spacing-for-forms-and-reports-avoid-blue-purple-as-primary-accents",
+      "title": "Apply a consistent visual theme across the app suitable for small-to-large shop owners: clean, high-contrast, paper-friendly design with neutral colors (e.g., slate/gray), strong typography for tables, and clear spacing for forms and reports (avoid blue/purple as primary accents).",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Inventory tracking per item: record items sold and current stock available",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Monthly and yearly totals/reporting for sold stock and remaining stock",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Printable report/output format for inventory and sales summaries",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Create a coherent inventory domain model in the Motoko backend to support: items (name, SKU/barcode optional, unit, current stock on hand), stock adjustments (restock/corrections), and sales records (date, item, quantity sold). Store and query this data per shop owner so multiple shop owners can use the app without seeing each other’s data.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Expose backend API methods for the frontend to manage inventory and sales: create/update/delete/list items; record a sale (reducing stock on hand); record a restock/adjustment (increasing/decreasing stock on hand with a reason); and fetch reporting summaries by month and by year (per item totals sold and ending stock).",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Stock Ledger",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

@@ -1,0 +1,93 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-build-a-react-ui-that-allows-shop-owners-to-add-items-view-an-item-list-with-current-stock-and-see-per-item-details-provide-simple-forms-to-record-sales-date-item-quantity-and-stock-adjustments-restocks-date-item-quantity-reason",
+      "featureTitle": "Build a React UI that allows shop owners to: add items, view an item list with current stock, and see per-item details. Provide simple forms to record sales (date, item, quantity) and stock adjustments/restocks (date, item, quantity, reason).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/layout/AppShell.tsx",
+        "frontend/src/features/inventory/pages/ItemDetailPage.tsx",
+        "frontend/src/features/inventory/pages/ItemsPage.tsx",
+        "frontend/src/features/transactions/pages/RecordAdjustmentPage.tsx",
+        "frontend/src/features/transactions/pages/RecordSalePage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-reporting-pages-that-show-monthly-and-yearly-views-totals-sold-per-item-for-the-selected-month-year-and-remaining-stock-ending-stock-for-each-item-include-filters-for-year-and-month-and-show-overall-totals-across-all-items-for-the-selected-period",
+      "featureTitle": "Add reporting pages that show monthly and yearly views: totals sold per item for the selected month/year and remaining stock (ending stock) for each item. Include filters for year and month, and show overall totals across all items for the selected period.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/features/reports/components/ReportTable.tsx",
+        "frontend/src/features/reports/lib/reporting.ts",
+        "frontend/src/features/reports/pages/ReportsPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-provide-a-printable-report-format-for-monthly-and-yearly-reports-including-a-dedicated-print-layout-print-css-and-a-print-action-that-prints-only-the-report-content-with-clean-table-formatting-and-a-header-shop-owner-period-generated-date",
+      "featureTitle": "Provide a printable report format for monthly and yearly reports, including a dedicated print layout (print CSS) and a “Print” action that prints only the report content with clean table formatting and a header (shop owner, period, generated date).",
+      "files": [
+        "frontend/src/features/reports/components/ReportPrintHeader.tsx",
+        "frontend/src/features/reports/pages/ReportsPage.tsx",
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-consistent-visual-theme-across-the-app-suitable-for-small-to-large-shop-owners-clean-high-contrast-paper-friendly-design-with-neutral-colors-e-g-slate-gray-strong-typography-for-tables-and-clear-spacing-for-forms-and-reports-avoid-blue-purple-as-primary-accents",
+      "featureTitle": "Apply a consistent visual theme across the app suitable for small-to-large shop owners: clean, high-contrast, paper-friendly design with neutral colors (e.g., slate/gray), strong typography for tables, and clear spacing for forms and reports (avoid blue/purple as primary accents).",
+      "files": [
+        "frontend/src/components/layout/AppShell.tsx",
+        "frontend/src/features/inventory/pages/ItemsPage.tsx",
+        "frontend/src/features/reports/pages/ReportsPage.tsx",
+        "frontend/src/features/transactions/pages/RecordAdjustmentPage.tsx",
+        "frontend/src/features/transactions/pages/RecordSalePage.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

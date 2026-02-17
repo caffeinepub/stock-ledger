@@ -1,0 +1,16 @@
+{
+  "frontend/src/index.css": "Global styles with neutral slate OKLCH color system for professional paper-friendly design, enhanced table typography, and comprehensive print media queries for clean report output.",
+  "frontend/tailwind.config.js": "Tailwind configuration extending the theme with neutral colors, professional typography, subtle shadows, and consistent border radii for a cohesive design system.",
+  "frontend/src/App.tsx": "Main application component with TanStack Router setup, defining all routes (items, item detail, record sale, record adjustment, reports) within an AppShell layout.",
+  "frontend/src/components/layout/AppShell.tsx": "Shared application layout with header navigation, main content area, and footer including caffeine.ai attribution with UTM tracking.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations including fetching items/sales/adjustments and mutations for adding/updating/deleting items and recording transactions with automatic cache invalidation.",
+  "frontend/src/lib/time.ts": "Utility functions for formatting timestamps from backend (nanoseconds) to readable dates and times, plus helpers for current year/month and month names.",
+  "frontend/src/features/inventory/pages/ItemsPage.tsx": "Inventory management page displaying all items in a table with current stock levels, plus dialogs for adding/editing items and confirmation for deletion.",
+  "frontend/src/features/inventory/pages/ItemDetailPage.tsx": "Item detail page showing comprehensive information about a single item including metadata, current stock, quick stats, recent sales history, and recent stock adjustments.",
+  "frontend/src/features/transactions/pages/RecordSalePage.tsx": "Form page for recording sales transactions with item selection, quantity and price inputs, validation to prevent negative stock, and automatic stock reduction.",
+  "frontend/src/features/transactions/pages/RecordAdjustmentPage.tsx": "Form page for recording stock adjustments (positive for restocking, negative for corrections) with item selection, quantity change input, reason textarea, and validation.",
+  "frontend/src/features/reports/pages/ReportsPage.tsx": "Reports page with tabbed interface for monthly and yearly views, period selectors, print button, and integration of report tables with print-optimized headers.",
+  "frontend/src/features/reports/lib/reporting.ts": "Client-side aggregation logic computing monthly and yearly reports from items, sales, and adjustments, calculating per-item quantities sold and ending stock plus overall totals.",
+  "frontend/src/features/reports/components/ReportTable.tsx": "Reusable report table component displaying item-level sales and stock data with high-contrast styling, tabular numbers, and a footer row showing total quantities sold.",
+  "frontend/src/features/reports/components/ReportPrintHeader.tsx": "Print-only header component for reports showing title, selected period, and generation timestamp, hidden on screen and visible only when printing."
+}

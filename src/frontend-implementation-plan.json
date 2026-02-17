@@ -1,0 +1,173 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Stock Ledger — Inventory, Sales, Reports, and Printing (Frontend)",
+  "requirements": [
+    {
+      "id": "REQ-3",
+      "summary": "React UI for item management, item details, and forms to record sales and stock adjustments with validation and backend error handling.",
+      "acceptanceCriteria": [
+        "Users can create an item and immediately see it in the item list.",
+        "Users can record a sale and see the item’s available stock decrease.",
+        "Users can record a restock/adjustment and see the item’s available stock update.",
+        "Form validation prevents negative/zero quantities and shows clear error messages returned by the backend."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the main app component and wire navigation for Items and Record screens using a simple layout. Use the shadcn-ui component set (e.g., buttons, inputs, cards) to keep styling consistent; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/layout/AppShell.tsx",
+          "operation": "create",
+          "description": "Add a shared layout with a paper-friendly header/nav and a consistent content container used by all screens. Compose (do not modify) shadcn-ui components for header and navigation UI; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/inventory/pages/ItemsPage.tsx",
+          "operation": "create",
+          "description": "Implement the Items screen: list items with current stock and provide an add-item form (and optional inline edit/delete actions) that calls backend capabilities via a frontend backend-client wrapper. Use shadcn-ui Table, Button, Input, Card, Dialog/Drawer where appropriate; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/inventory/pages/ItemDetailPage.tsx",
+          "operation": "create",
+          "description": "Implement per-item details view: show item metadata and stock, plus recent sales/adjustments for that item (derived from fetched transactions). Use shadcn-ui components for structured layout and tables; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/transactions/pages/RecordSalePage.tsx",
+          "operation": "create",
+          "description": "Implement Record Sale form (date, item, quantity) with client-side validation (no zero/negative) and display backend errors clearly. Use shadcn-ui Form-related components and feedback patterns (e.g., inline error text); verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/transactions/pages/RecordAdjustmentPage.tsx",
+          "operation": "create",
+          "description": "Implement Stock Adjustment/Restock form (date, item, quantity change, reason) with validation and backend error display. Use shadcn-ui inputs/selects/textarea and consistent spacing; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/backend/backendClient.ts",
+          "operation": "create",
+          "description": "Create a small frontend wrapper around the existing backend actor integration (from core-infrastructure) to call item CRUD + recordSale/recordStockAdjustment/getItems/getSales/getAdjustments, and normalize errors into user-friendly messages. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/inventory/hooks/useInventoryQueries.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for fetching items/sales/adjustments and mutations for add/update/delete item and recording transactions, including cache invalidation so lists update immediately after changes."
+        },
+        {
+          "path": "frontend/src/features/formatters/time.ts",
+          "operation": "create",
+          "description": "Add utilities to convert between UI date inputs and backend Time values, and to format dates consistently for tables and headers."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Reporting pages for monthly and yearly summaries with year/month filters, per-item sold totals, ending stock, and overall totals.",
+      "acceptanceCriteria": [
+        "User can select a year and month to view a monthly report.",
+        "User can select a year to view a yearly report.",
+        "Reports display per-item sold totals and an ending stock value for each item for the selected period.",
+        "Reports display an overall total quantity sold across all items for the selected period."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/reports/pages/ReportsPage.tsx",
+          "operation": "create",
+          "description": "Create the Reports screen with monthly/yearly views (e.g., tabs/segmented control), filters for year/month, and tables showing per-item totals sold and ending stock plus an overall total sold. Compose shadcn-ui tabs/select/table components; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/reports/lib/reporting.ts",
+          "operation": "create",
+          "description": "Implement client-side aggregation to compute monthly and yearly summaries from fetched items, sales, and adjustments (per item totals sold, ending stock, and overall totals) for the selected period."
+        },
+        {
+          "path": "frontend/src/features/reports/components/ReportTable.tsx",
+          "operation": "create",
+          "description": "Create a reusable report table component with clear headers, high-contrast rows, and responsive layout that can be reused for monthly and yearly report renderings. Use shadcn-ui table primitives; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the Reports page into the app routing and navigation so it is reachable from the main UI. Use composed shadcn-ui navigation elements; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Printable monthly/yearly report layout with print CSS and a Print action that prints only report content with header and clean tables.",
+      "acceptanceCriteria": [
+        "Clicking “Print” opens the browser print dialog with a print-optimized layout (no navigation/sidebar, readable fonts, proper margins).",
+        "Printed output includes report header (period and generated date) and the report table(s).",
+        "Printed tables do not overflow the page width (wrap or scale appropriately) and have visible row/column separation."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/reports/components/ReportPrintHeader.tsx",
+          "operation": "create",
+          "description": "Add a print header component for reports that shows shop owner identity (as available from existing auth context), selected period, and generated date/time. Use shadcn-ui typography utilities/components where applicable; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/reports/components/PrintReportButton.tsx",
+          "operation": "create",
+          "description": "Add a dedicated Print button for the Reports screen that triggers the browser print dialog and ensures only the report content is targeted for printing. Use shadcn-ui Button; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/reports/pages/ReportsPage.tsx",
+          "operation": "modify",
+          "description": "Integrate the print header and Print action into both monthly and yearly report views and ensure the printed output includes only the report content."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Add global styles including @media print rules to hide app navigation/layout chrome and format tables for printing (margins, readable fonts, borders/row separation, and width handling to avoid overflow)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Apply a consistent, high-contrast, paper-friendly neutral theme (no blue/purple primary accents) with strong table typography and clear spacing across forms and reports.",
+      "acceptanceCriteria": [
+        "All main screens (Items, Record Sale/Adjustment, Reports) share consistent typography, spacing, and component styling.",
+        "Tables are easy to read on screen and when printed (high contrast, clear headers).",
+        "Color choices avoid blue/purple as the primary accent and remain accessible (sufficient contrast)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Define/adjust global CSS variables and base styles to implement a neutral (slate/gray) paper-friendly theme, improve typography defaults (especially for tables), and ensure accessible contrast while avoiding blue/purple as primary accents."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Refine Tailwind theme tokens (via existing CSS variable-driven colors and typography plugin usage) to support consistent spacing/typography and improve table readability in both screen and print contexts."
+        },
+        {
+          "path": "frontend/src/components/layout/AppShell.tsx",
+          "operation": "modify",
+          "description": "Ensure consistent spacing, container width, and typography across all screens within the shared layout, keeping navigation unobtrusive and paper-friendly. Compose shadcn-ui components rather than modifying them; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/inventory/pages/ItemsPage.tsx",
+          "operation": "modify",
+          "description": "Align forms and tables to the shared theme (spacing, labels, table header contrast) using composed shadcn-ui components; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/transactions/pages/RecordSalePage.tsx",
+          "operation": "modify",
+          "description": "Align Record Sale form styling to the shared theme with consistent field spacing and clear validation messaging. Use shadcn-ui components as building blocks; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/transactions/pages/RecordAdjustmentPage.tsx",
+          "operation": "modify",
+          "description": "Align Stock Adjustment form styling to the shared theme with consistent field spacing and clear validation messaging. Use shadcn-ui components as building blocks; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/reports/pages/ReportsPage.tsx",
+          "operation": "modify",
+          "description": "Ensure report tables and totals sections use high-contrast, paper-friendly styling consistent with the rest of the app. Compose shadcn-ui components; verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}

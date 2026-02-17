@@ -1,0 +1,144 @@
+{
+  "kind": "build_request",
+  "title": "Inventory & Sales Tracking with Monthly/Yearly Printable Reports",
+  "projectName": "Stock Ledger",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a coherent inventory domain model in the Motoko backend to support: items (name, SKU/barcode optional, unit, current stock on hand), stock adjustments (restock/corrections), and sales records (date, item, quantity sold). Store and query this data per shop owner so multiple shop owners can use the app without seeing each other’s data.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "want to create a website for sake of all Shop owners either big or small small shop",
+          "To keep an eye on number of stocks selled for certain items, number of stocks available for certain items  for every month in every year"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend persists items and sales records across canister upgrades using stable storage.",
+        "All read/write operations are scoped to the caller (shop owner) so different callers have isolated datasets.",
+        "Data model supports computing: total sold per item per month/year and remaining stock on hand per item at any time."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Expose backend API methods for the frontend to manage inventory and sales: create/update/delete/list items; record a sale (reducing stock on hand); record a restock/adjustment (increasing/decreasing stock on hand with a reason); and fetch reporting summaries by month and by year (per item totals sold and ending stock).",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "To keep an eye on number of stocks selled for certain items, number of stocks available for certain items  for every month in every year"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Frontend can list all items with current stock on hand.",
+        "Recording a sale updates the item’s stock on hand accordingly and prevents resulting stock from going below zero (return a clear error).",
+        "Reporting APIs return month and year summaries that match recorded transactions for the selected period."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Build a React UI that allows shop owners to: add items, view an item list with current stock, and see per-item details. Provide simple forms to record sales (date, item, quantity) and stock adjustments/restocks (date, item, quantity, reason).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "To keep an eye on number of stocks selled for certain items, number of stocks available for certain items"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can create an item and immediately see it in the item list.",
+        "Users can record a sale and see the item’s available stock decrease.",
+        "Users can record a restock/adjustment and see the item’s available stock update.",
+        "Form validation prevents negative/zero quantities and shows clear error messages returned by the backend."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Add reporting pages that show monthly and yearly views: totals sold per item for the selected month/year and remaining stock (ending stock) for each item. Include filters for year and month, and show overall totals across all items for the selected period.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "for every month in every year"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can select a year and month to view a monthly report.",
+        "User can select a year to view a yearly report.",
+        "Reports display per-item sold totals and an ending stock value for each item for the selected period.",
+        "Reports display an overall total quantity sold across all items for the selected period."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Provide a printable report format for monthly and yearly reports, including a dedicated print layout (print CSS) and a “Print” action that prints only the report content with clean table formatting and a header (shop owner, period, generated date).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "And most importantly it should be available in printable format"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Clicking “Print” opens the browser print dialog with a print-optimized layout (no navigation/sidebar, readable fonts, proper margins).",
+        "Printed output includes report header (period and generated date) and the report table(s).",
+        "Printed tables do not overflow the page width (wrap or scale appropriately) and have visible row/column separation."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Apply a consistent visual theme across the app suitable for small-to-large shop owners: clean, high-contrast, paper-friendly design with neutral colors (e.g., slate/gray), strong typography for tables, and clear spacing for forms and reports (avoid blue/purple as primary accents).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All main screens (Items, Record Sale/Adjustment, Reports) share consistent typography, spacing, and component styling.",
+        "Tables are easy to read on screen and when printed (high contrast, clear headers).",
+        "Color choices avoid blue/purple as the primary accent and remain accessible (sufficient contrast)."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor (no additional backend services).",
+    "Do not modify files under frontend/src/components/ui; compose those components instead.",
+    "Do not modify immutable hook entrypoints under frontend/src/hooks (use them as-is).",
+    "No external databases or third-party auth providers; persist data in canister stable storage."
+  ],
+  "nonGoals": [
+    "Multi-store/branch management within a single owner account (unless explicitly requested later).",
+    "Barcode scanning via device camera.",
+    "Real-time collaboration or live multi-user updates.",
+    "Import/export to Excel/CSV (unless explicitly requested later)."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [
+      "Use English for all user-facing UI text."
+    ],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}
